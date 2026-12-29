@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#030508">
+<title>DashRemaster — A Closed-Loop Benchmark for Hazard Response in Autonomous Driving</title>
+<meta name="description" content="DashRemaster spans 240 real dashcam scenes. Explore CARLA reconstructions, compare viewpoints and examine closed-loop driving tests.">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="app.js"></script><script defer src="boxes.js"></script></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.85c0-1.3 1.34-1.88 2.35-1.27l12 7.16c.97.58.97 1.94 0 2.52l-12 7.16C7.34 21.03 6 20.45 6 19.15z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.8" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="step" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</defs></svg>
+<header><div class="shell bar">
+<a class="brand" href="#overview"><img src="mark.svg" alt="">DashRemaster</a>
+<nav><a href="#overview" data-zh="概览">Overview</a><a href="#scenes" data-zh="场景">Scenes</a><a href="#closed-loop" data-zh="闭环评测">Closed loop</a><a href="#s2m">S2M</a><a href="#dataset" data-zh="数据集">Dataset</a><a href="#benchmark" data-zh="对齐评测">Metrics</a></nav>
+<div class="navActions"><button id="lang"><svg><use href="#globe"/></svg><span>中文</span></button><a class="pill navButton" href="https://zenodo.org/records/25760086/files/DashRemaster.pdf" target="_blank" rel="noopener"><span data-zh="论文">Paper</span><svg><use href="#download"/></svg></a><button id="burger" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
+</div></header>
+<main>
+<section id="overview">
+<canvas id="ambient" width="48" height="27" aria-hidden="true"></canvas>
+<div class="intro">
+<div class="projectName">
+<h1>DashRemaster</h1>
+<a class="sceneCounter" href="#dataset"><span class="counterValue">240</span><span class="counterUnit" data-zh=" 个场景"> scenes</span></a>
+</div>
+<p class="lead" data-zh="用真实事故重建独立的 CARLA 场景，检验闭环驾驶决策。">Real crashes reconstructed in CARLA for closed-loop driving tests.</p>
+<div class="paperlinks"><a href="https://zenodo.org/records/25760086/files/DashRemaster.pdf" target="_blank" rel="noopener" data-zh="阅读论文 ↗">Read paper ↗</a><a href="https://doi.org/10.5281/zenodo.25760086" target="_blank" rel="noopener">DOI 10.5281/zenodo.25760086 ↗</a></div>
+</div>
+<div id="premiere">
+<video id="movie" autoplay muted loop playsinline preload="auto" poster="poster.webp" src="DashRemaster-240.mp4" aria-label="DashRemaster"></video>
+<div class="movieBar">
+<button id="filmPlay" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+<span id="filmTime">0:00</span>
+<input aria-label="Film position" id="filmSeek" type="range" min="0" max="90" value="0" step="0.05">
+<span>1:30</span>
+<button id="filmSound" aria-label="Unmute"><svg><use href="#mute"/></svg></button>
+<button id="filmFull" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div></div>
+<div class="heroFoot shell">
+<a href="#scenes" class="explore"><span data-zh="逐帧对照">Explore scenes</span><svg><use href="#right"/></svg></a>
+</div></section>
+<section id="scenes" class="shell section">
+<div class="heading"><div><p class="overline" data-zh="场景浏览器">Scene explorer</p><h2 data-zh="同一场碰撞，逐帧对照。">Replay the collision.</h2></div>
+<button id="browse" class="pill ghost"><svg><use href="#grid"/></svg><span data-zh="浏览场景">Browse scenes</span></button></div>
+<p class="note compareIntro" data-zh="先看两车如何接近，再看碰撞后各自的运动。原片与 CARLA 依源帧同步。新版路面采用 XODR2。">Watch the vehicles approach, then follow their paths after impact. Both views share the same frame index. CARLA uses the revised XODR2 roads.</p>
+<div class="stage" tabindex="0" role="group" aria-label="Synchronized scene player">
+<div class="stageHead"><div class="sceneName"><button class="circle" id="prev" aria-label="Previous scene"><svg class="rev"><use href="#right"/></svg></button><button class="circle" id="next" aria-label="Next scene"><svg><use href="#right"/></svg></button><span id="number"></span><strong id="sceneTitle"></strong></div>
+<div class="modes"><button aria-pressed="true" id="pair" data-zh="并排">Side by side</button><button aria-pressed="false" id="wipe" data-zh="滑动">Slider</button></div></div>
+<video hidden muted playsinline preload="none" id="sample"></video>
+<div class="screens">
+<div class="view"><canvas width="960" height="540" id="real"></canvas><span data-zh="原片">Dashcam</span></div>
+<div class="view"><canvas width="960" height="540" id="sim"></canvas><span id="simTag">CARLA · XODR2</span></div>
+<div class="grip"><div>‹<i></i>›</div></div><input type="range" id="divider" aria-label="Compare image split" min="1" max="99" value="50">
+<div id="notice" hidden></div>
+</div>
+<div id="seatTools">
+<div class="modes"><button id="useEgo" aria-pressed="true" data-zh="自车">Ego</button><button id="useSUV" aria-pressed="false" data-zh="金色休旅车">Gold SUV</button></div>
+<button id="seatShow"><svg><use href="#play"/></svg><span data-zh="灵魂附身 · 16 秒">Switch seats · 16 s</span></button>
+</div>
+<div class="controls">
+<button class="round" id="playScene" aria-label="Play"><svg><use href="#play"/></svg></button>
+<button id="minus" aria-label="Previous frame"><svg class="rev"><use href="#step"/></svg></button><button id="plus" aria-label="Next frame"><svg><use href="#step"/></svg></button>
+<div class="seek"><input aria-label="Frame" type="range" min="0" max="149" value="66" id="timeline"><i></i></div>
+<output id="counter"></output><button id="rate">1×</button>
+<label class="toggle"><input id="boxes" type="checkbox"><i></i><span data-zh="原片框">Source boxes</span></label></div>
+</div>
+<div class="subline"><span id="details"></span><button id="jump"><span data-zh="跳到事件帧">Jump to event</span><svg><use href="#right"/></svg></button></div>
+<div id="strip"></div>
+<p class="note" id="caseNote"></p>
+<div class="physics"><div><p class="overline" data-zh="道路物理验证 · XODR2">Physically grounded &nbsp; / &nbsp; XODR2</p><h2 data-zh="一段事故，一张独立地图。">One scene.<br>One independent map.</h2>
+<p data-zh="场景 001–050 各有独立路网、相机和参与者轨迹。全部 64,003 个车道测点均命中路面。在其中 30 张地图上，62 趟无其他交通的标准车辆试车全部抵达终点。">Each of the 50 scenes has its own road network, camera and actor trajectories. All 64,003 lane probes hit a surface. Across 30 maps, all 62 vehicle test drives reached their destination without other traffic.</p>
+<p class="note" data-zh="事故回放用拟合轨迹重现车辆接近、接触和碰后运动。试车验证道路支撑，无法验证真实碰撞力或车辆变形。004、006、013、038、040 仍有局部高程或步差告警。">Vehicles follow fitted trajectories through contact and its aftermath. The drives test road support. Impact forces and deformation remain unverified. Maps 004, 006, 013, 038 and 040 have local height or step warnings.</p>
+</div>
+<figure><video id="geometry" autoplay muted loop playsinline preload="metadata" poster="poses.webp" src="geometry.mp4"></video><figcaption data-zh="第 001 段 · 三维轨迹与路口连接">Scene 001 · 3D trajectories and junction links</figcaption></figure></div>
+</section>
+<div class="band"><section id="closed-loop" class="shell section">
+<p class="overline" data-zh="论文实验 · VAD-Base">Driving study &nbsp; / &nbsp; VAD-Base</p>
+<h2 data-zh="交给模型，能避开吗？">Can the model avoid it?</h2>
+<p class="copy narrow" data-zh="在论文实验的 101–150 号场景中，VAD-Base 从第 0.4 秒接管车辆。六相机、车身状态与导航驱动转向、油门和制动，CARLA 每 50 毫秒更新一次车辆物理。">In the paper’s driving study, VAD-Base took control 0.4 seconds into each of scenes 101–150. Six cameras, vehicle state and navigation informed steering, throttle and braking. CARLA updated vehicle physics every 50 ms.</p>
+<div class="testtabs" role="group" aria-label="Driving tasks"><button data-task="142" aria-pressed="true"><span data-zh="避险">Avoid</span><b>21</b></button><button data-task="124" aria-pressed="false"><span data-zh="通行">Proceed</span><b>10</b></button><button data-task="118" aria-pressed="false"><span data-zh="等待">Wait</span><b>13</b></button></div>
+<div class="trial">
+<video playsinline controls id="trial" preload="none" poster="test-142.webp" src="test-142.mp4"></video>
+<div><span class="mini" id="trialId">142</span><h3 id="trialTitle"></h3><p id="rule"></p>
+<div class="verdict"><span data-zh="固定交通">Fixed traffic</span><b id="resultA"></b></div><div class="verdict"><span data-zh="反应式交通">Reactive traffic</span><b id="resultB"></b></div>
+<p id="story"></p></div></div>
+<p class="note" data-zh="左侧交通沿原轨迹行驶，右侧交通可以调整车速。两次仿真独立运行，不能把结果差异完全归因于交通反应。">On the left, traffic follows the recorded paths. On the right, vehicles can adjust their speed. These are independent runs, so the outcome difference cannot be attributed to traffic behavior alone.</p>
+<div class="impactBlock">
+<div><p class="overline" data-zh="碰撞物理 · 试题 142">Collision physics &nbsp; / &nbsp; Test 142</p>
+<h3 data-zh="从几何接触到碰撞回调">When did the cars touch?</h3>
+<p data-zh="CARLA 物理引擎驱动自车。反应组在 5.46 秒出现车身包围盒接触，5.65 秒自车碰撞传感器记录了法向冲量。100 个回合中有 26 个触发了碰撞传感器。">CARLA simulates the ego vehicle. In the reactive run, the vehicle boxes touched at 5.46 s. At 5.65 s, the ego collision sensor recorded a normal impulse. The sensor fired in 26 of 100 runs.</p>
+<p class="note" data-zh="他车沿重建路径行驶，反应组可改变车速。试验未模拟双方完整的碰撞动力学，传感器冲量也不代表原事故的撞击力。">Traffic follows fitted paths and can adjust speed in reactive runs. The tests do not simulate full two-body crash dynamics. A simulated impulse cannot establish the impact force in the original crash.</p>
+</div>
+<div class="impactData">
+<div><span data-zh="车身几何接触">Box contact</span><b>5.46 s</b></div>
+<div><span data-zh="CARLA 碰撞传感器">CARLA collision sensor</span><b>5.65 s</b></div>
+<button id="seeImpact"><svg><use href="#play"/></svg><span data-zh="慢放第 142 题碰撞">Replay impact in slow motion</span></button>
+
+</div></div>
+<div class="runHeadline"><h3 data-zh="100 个闭环回合，17,444 次控制回读。">100 closed-loop runs. 17,444 control steps verified.</h3></div>
+<p class="note" data-zh="每种交通各跑 50 题，其中 44 题计分，6 题因初始几何、道路或对照证据不足仅复核。成绩来自当时冻结的地图版本，未在 XODR2 上全卷重测。成绩仅对应论文实验的 101–150 号场景。">Each traffic setting ran 50 cases. The 44 scored cases exclude six with uncertain geometry, road support or reference evidence. Results use the frozen evaluation maps. The full suite has yet to be rerun on XODR2. Scores apply only to the driving study in scenes 101–150.</p>
+<div class="resultsTable"><table><thead><tr><th data-zh="VAD-Base 通过数">VAD-Base passes</th><th data-zh="避险">Avoid</th><th data-zh="通行">Proceed</th><th data-zh="等待">Wait</th><th data-zh="合计">Total</th></tr></thead><tbody>
+<tr><th data-zh="固定交通">Fixed</th><td>17/21</td><td>4/10</td><td>1/13</td><td>22/44</td></tr>
+<tr><th data-zh="反应式交通">Reactive</th><td>16/21</td><td>3/10</td><td>2/13</td><td>21/44</td></tr>
+</tbody></table></div>
+</section>
+</div><section class="shell section" id="s2m">
+<p class="overline" data-zh="视角生成 · Dash 到 S2M">View synthesis &nbsp; / &nbsp; Dash to S2M</p>
+<h2 data-zh="一台行车记录仪，六个视角。">One dashcam. Six views.</h2>
+<p class="copy narrow" data-zh="Wan 修复遮挡、扩展正前视野。以这一路 RGB、六路高清地图和投影 LiDAR 为条件，S2M 联合生成环视画面。">Wan restores the dashcam footage and expands the front view. S2M uses that single RGB view with six HD maps and projected LiDAR to generate surround video.</p>
+<div class="s2mBar"><div class="modes" role="group" aria-label="View synthesis stages">
+<button data-view="dash" aria-pressed="false" data-zh="原片">Dashcam</button>
+<button data-view="wan" aria-pressed="false" data-zh="Wan 广角">Wan front</button>
+<button data-view="six" aria-pressed="true" data-zh="六视角">Six views</button>
+</div><span class="mini">1712837830　/　201 FRAMES</span></div>
+<div class="gridFilm">
+<video id="synthesis" preload="none" loop playsinline muted controls poster="s2m-six.webp" src="s2m-six.mp4" aria-label="Dash to S2M"></video>
+<div id="lensTags" aria-hidden="true"><span data-zh="左前">Front left</span><span data-zh="正前 · Wan">Front · Wan</span><span data-zh="右前">Front right</span><span data-zh="左后">Rear left</span><span data-zh="正后">Rear</span><span data-zh="右后">Rear right</span></div>
+</div>
+<p class="note" data-zh="切换视角可对照同一时刻。六宫格保留 Wan 正前，其余五路为 S2M 生成。部分侧后车辆会偏移、拖影或消失。这段独立演示用于观察生成效果，未用于闭环评测或轨迹测量。">Switch stages at the same instant. The grid retains the Wan front view and five S2M outputs. Vehicles can drift, blur or disappear in side and rear views. This separate visual demo is excluded from driving scores and trajectory measurements.</p>
+<div class="resources"><a href="s2m-six.mp4" download data-zh="六视角演示 ↓">Six-view demo ↓</a><a href="s2m-wan.mp4" download data-zh="Wan 广角正前 ↓">Wide front view ↓</a></div>
+</section>
+<section class="shell section" id="dataset">
+<div class="splitOverview">
+<p class="overline" data-zh="DashRemaster &nbsp; / &nbsp; 240 个场景">DashRemaster &nbsp; / &nbsp; 240 scenes</p>
+<h2 data-zh="基准划分">Benchmark splits.</h2>
+<div class="splitScale" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="splitGroups">
+<div><b>50</b><div><h3 data-zh="开发集">Development</h3><p data-zh="已固定为 001–050。标注、轨迹和路网将随开发集开放。">Scenes 001–050 are fixed. Annotations, trajectories and maps will be available with the development set.</p></div></div>
+<div><b>140</b><div><h3 data-zh="公开评测集">Public evaluation</h3><p data-zh="用于在相同场景下复现和比较闭环驾驶结果。具体场景待选。">For reproducible closed-loop comparisons across driving policies. Scene selection is pending.</p></div></div>
+<div><b>50</b><div><h3 data-zh="隐藏测试集">Private test</h3><p data-zh="用于在未公开的场景中评测驾驶策略。尚未指定测试场景。">For testing policies on undisclosed scenarios. No test scenes have been assigned.</p></div></div>
+</div>
+<div class="splitLinks">
+<a href="#release" data-zh="开发集 · 即将开放 ↓">Development set · Coming soon ↓</a>
+
+</div>
+</div>
+<p class="overline" data-zh="开发集 &nbsp; / &nbsp; 001–050">Development &nbsp; / &nbsp; 001–050</p><h2 data-zh="开发集包含什么？">Inside the development set.</h2>
+<div class="stats"><div><b>50</b><span data-zh="场景数">Scenes</span></div><div><b>8,060</b><span data-zh="原片与仿真配对帧">Paired frames</span></div><div><b>39,504</b><span data-zh="复核可见框">Reviewed boxes</span></div><div><b>114,419</b><span data-zh="对象与部件位姿">Object and part poses</span></div></div>
+<div class="features"><div id="featureList"></div><div class="featureMedia"><img id="featureImage" alt=""><span id="featureCaption"></span></div></div>
+</section>
+<section id="benchmark" class="shell section">
+<p class="overline" data-zh="原始采集 · 框对齐">Original capture &nbsp; / &nbsp; Box alignment</p><h2 data-zh="用原片检验重建结果。">How close is the replay?</h2>
+<div class="research"><div><h3 data-zh="衡量可见框对齐">Measure box alignment</h3><p data-zh="比较同一对象在原片和仿真画面中的可见范围。以全部合格标注为分母，未匹配项的 IoU 计零。">Compare each object's visible box in the footage with its simulated counterpart. Unmatched references count as zero in mean IoU.</p></div>
+<div><h3 data-zh="研究运动轨迹">Study motion</h3><p data-zh="沿用片内身份，分析车辆在遮挡前后的路径与相对位置变化。推定轨迹与画面观测分开记录。">Follow a vehicle through an occlusion and compare its relative position before and after. Tracks distinguish visible observations from inferred poses.</p></div>
+<div><h3 data-zh="设计仿真实验">Test alternatives</h3><p data-zh="修改参与者轨迹和路网，在 CARLA 中比较不同路径或制动时机。实验需要自行配置仿真环境与控制器。">Edit actor paths or the road network to test a different approach or braking time in CARLA. Supply your own simulator setup and controller.</p></div></div>
+<div class="evaluation"><div><div class="mini" data-zh="CARLA 可见框基线">CARLA baseline</div><b>0.68645</b><span data-zh="平均 IoU · 39,502 条合格标注">Mean IoU · 39,502 eligible boxes</span></div>
+<div><h3 data-zh="复现对齐评测">Reproduce the score</h3><p data-zh="解压任一主包，在其目录中运行。传入 predictions.csv 可评估自己的可见框，字段顺序为 rank, i, id, left, top, right, bottom。">Unzip either edition and run the included script. To score your own boxes, append predictions.csv with columns rank, i, id, left, top, right, bottom.</p>
+<div class="command"><code>python score.py</code><button aria-label="Copy command" id="copy"><svg><use href="#copy"/></svg></button></div></div></div>
+<p class="note" data-zh="39,373 对匹配框的 IoU 中位数为 0.7291。分数来自原版采集。网页展示按同样的相机和轨迹在 XODR2 上重渲染的画面，新版尚未单独计算可见框分数。">Across 39,373 matched boxes, median IoU is 0.7291. These scores use the original capture. The XODR2 previews use the same camera and trajectories. Separate box scores for these new renders are pending.</p>
+
+<details><summary data-zh="基线、留出和已知限制">Baseline, holdouts and limitations</summary>
+<p data-zh="排除两条争议标注后，39,502 条中有 39,373 条配对，129 条未匹配。开发集中的 1,304 个片内留出帧用于检查几何拟合，与隐藏测试集分开。">After excluding two disputed labels, 39,373 of 39,502 references have a match and 129 do not. The 1,304 frames held out for geometry checks belong to the development set. Private testing uses separate incidents.</p>
+<p data-zh="原片为 JPEG 序列，没有原始容器时间戳。回放采用 10、20 或 30 fps。18 段有可见接触或损坏证据，24 段线索不完整，8 段未确认实际接触。单目尺度、隐藏轨迹和地图连接均有推断成分。">Source JPEG sequences lack original timestamps. Playback uses 10, 20 or 30 fps. Contact or damage is visible in 18 clips. Evidence is partial in 24 and contact is unconfirmed in eight. Monocular scale, hidden motion and road connections are inferred.</p>
+<p data-zh="第 028 段的首帧属于其他镜头，第 047 段的 87–145 帧失去外部视野。请保留时间轴，按 observed 和 source_warning 筛选监督数据。">Scene 028 begins with a frame from another shot. Scene 047 loses the exterior view from frames 87–145. Preserve frame indices and use observed and source_warning to filter supervision.</p></details>
+</section>
+<div class="band"><section id="release" class="shell section">
+<p class="overline" data-zh="开发集 &nbsp; / &nbsp; 即将开放">Development &nbsp; / &nbsp; Coming soon</p>
+<h2 data-zh="场景 001–050">Scenes 001–050</h2>
+<div class="downloads">
+<button disabled><div><h3 data-zh="完整场景包">Scene dataset</h3><p data-zh="原始 JPEG、XODR2 和原版前视与俯视 MP4、标注和地图">Original JPEGs, XODR2 and original front and overhead videos, annotations and maps</p></div><span data-zh="即将开放">Coming soon</span></button>
+<button disabled><div><h3 data-zh="标注与地图包">Annotations and maps</h3><p data-zh="轨迹、相机、场景、两版 OpenDRIVE 路图和框对齐脚本">Tracks, cameras, scene files, both OpenDRIVE versions and box alignment code</p></div><span data-zh="即将开放">Coming soon</span></button>
+<button id="native" disabled><div><h3 data-zh="原版采集无损扩展包">Original native captures</h3><p data-zh="前视 RGB、光轴深度、实例图、俯视 PNG 和回放日志，按需下载">Front RGB, depth, instance images, overhead PNGs and replay logs</p></div><span data-zh="即将开放">Coming soon</span></button>
+</div>
+<div class="resources"><a href="DashRemaster-240.mp4" download data-zh="下载宣传片">Download film</a></div>
+<div class="resources"><a href="https://zenodo.org/records/25760086">Zenodo · Preprint v1.0 ↗</a><a href="https://doi.org/10.5281/zenodo.25760086">DOI 10.5281/zenodo.25760086 ↗</a></div><details><summary data-zh="数据来源、使用范围与引用">Sources, usage and citation</summary><p><span data-zh="原片来自">Footage from</span> <a href="https://huggingface.co/datasets/JeffreyChou/MM-AU">MM-AU / CAP</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://github.com/jeffreychou777/LOTVS-MM-AU#mm-au-datasets" data-zh="作者的学术用途说明">Academic use guidance</a>.</p>
+<p data-zh="原片含真实交通事件，可能出现可识别的信息。请尊重隐私并保留署名。本项目筛选片段、复核身份、估计几何并生成 CARLA 画面。首屏宣传片包含原片、CARLA 回放及单独标注的 S2M 生成演示。">Real traffic incidents may contain identifying details. Respect privacy and retain attribution. DashRemaster selects sequences, reviews identities, estimates geometry and renders CARLA views. The film combines dashcam footage, CARLA replays and a labeled S2M demo.</p>
+<p>Fang et al. <em>Abductive Ego-View Accident Video Understanding for Safe Driving Perception.</em> CVPR 2024.<br>Dosovitskiy et al. <em>CARLA: An Open Urban Driving Simulator.</em> CoRL 2017.<br>DashRemaster · Development · 001–050.</p>
+</details>
+</section></div></main>
+<footer class="shell"><a class="brand" href="#overview"><img alt="" src="mark.svg">DashRemaster</a><span>MM-AU / CAP &nbsp; · &nbsp; CARLA 0.9.15</span><a href="#overview" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+<dialog id="library"><div class="dialogHead"><h3 id="libraryTitle"></h3><button class="circle close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div class="find"><input id="search" type="search" aria-label="Search scenes"><span id="count"></span></div><div id="results"></div></dialog>
+<dialog id="seatDialog" aria-labelledby="seatTitle">
+<div class="dialogHead"><h3 id="seatTitle" data-zh="013 雨天路口 · 灵魂附身">013 Rainy junction · Switch seats</h3>
+<button class="circle close" id="closeSeat" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<video id="seatFilm" controls playsinline preload="none" src="013-Switch-Seats.mp4"></video>
+<div class="seatInfo"><p data-zh="驾驶位由 CARLA 根据金色休旅车的拟合轨迹渲染。镜头穿窗时放慢了场景时间。">CARLA renders the view from the gold SUV along its fitted trajectory. Time slows as the camera passes through the window.</p>
+<a href="013-SUV-POV.mp4" download data-zh="下载连续驾驶位回放 ↓">Download full SUV view ↓</a></div>
+</dialog>
+</body></html>
