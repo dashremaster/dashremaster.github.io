@@ -4,7 +4,7 @@
 <title>DashRemaster — A Closed-Loop Benchmark for Hazard Response in Autonomous Driving</title>
 <meta name="description" content="DashRemaster spans 240 real dashcam scenes. Explore CARLA reconstructions, compare viewpoints and examine closed-loop driving tests.">
 <link rel="icon" href="mark.svg"><link rel="preload" as="image" href="poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="app.js"></script><script defer src="boxes.js"></script></head>
+<link rel="stylesheet" href="site.css"><script defer src="catalog.js"></script><script defer src="player.js"></script><script defer src="boxes.js"></script></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true"><defs>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -24,7 +24,7 @@
 </defs></svg>
 <header><div class="shell bar">
 <a class="brand" href="#overview"><img src="mark.svg" alt="">DashRemaster</a>
-<nav><a href="#overview" data-zh="概览">Overview</a><a href="#scenes" data-zh="场景">Scenes</a><a href="#closed-loop" data-zh="闭环评测">Closed loop</a><a href="#s2m">S2M</a><a href="#dataset" data-zh="数据集">Dataset</a><a href="#benchmark" data-zh="对齐评测">Metrics</a></nav>
+<nav><a href="#overview" data-zh="概览">Overview</a><a href="#scenes" data-zh="场景">Scenes</a><a href="#closed-loop" data-zh="闭环评测">Closed loop</a><a href="#views" data-zh="六视角">Six views</a><a href="#dataset" data-zh="数据集">Dataset</a><a href="#benchmark" data-zh="对齐评测">Metrics</a></nav>
 <div class="navActions"><button id="lang"><svg><use href="#globe"/></svg><span>中文</span></button><a class="pill navButton" href="https://zenodo.org/records/25760086/files/DashRemaster.pdf" target="_blank" rel="noopener"><span data-zh="论文">Paper</span><svg><use href="#download"/></svg></a><button id="burger" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
 </div></header>
 <main>
@@ -39,7 +39,7 @@
 <div class="paperlinks"><a href="https://zenodo.org/records/25760086/files/DashRemaster.pdf" target="_blank" rel="noopener" data-zh="阅读论文 ↗">Read paper ↗</a><a href="https://doi.org/10.5281/zenodo.25760086" target="_blank" rel="noopener">DOI 10.5281/zenodo.25760086 ↗</a></div>
 </div>
 <div id="premiere">
-<video id="movie" autoplay muted loop playsinline preload="auto" poster="poster.webp" src="DashRemaster-240.mp4" aria-label="DashRemaster"></video>
+<video id="movie" autoplay muted loop playsinline preload="auto" poster="poster.webp" src="DashRemaster.mp4" aria-label="DashRemaster"></video>
 <div class="movieBar">
 <button id="filmPlay" aria-label="Pause"><svg><use href="#pause"/></svg></button>
 <span id="filmTime">0:00</span>
@@ -83,7 +83,7 @@
 <p data-zh="场景 001–050 各有独立路网、相机和参与者轨迹。全部 64,003 个车道测点均命中路面。在其中 30 张地图上，62 趟无其他交通的标准车辆试车全部抵达终点。">Each of the 50 scenes has its own road network, camera and actor trajectories. All 64,003 lane probes hit a surface. Across 30 maps, all 62 vehicle test drives reached their destination without other traffic.</p>
 <p class="note" data-zh="事故回放用拟合轨迹重现车辆接近、接触和碰后运动。试车验证道路支撑，无法验证真实碰撞力或车辆变形。004、006、013、038、040 仍有局部高程或步差告警。">Vehicles follow fitted trajectories through contact and its aftermath. The drives test road support. Impact forces and deformation remain unverified. Maps 004, 006, 013, 038 and 040 have local height or step warnings.</p>
 </div>
-<figure><video id="geometry" autoplay muted loop playsinline preload="metadata" poster="poses.webp" src="geometry.mp4"></video><figcaption data-zh="第 001 段 · 三维轨迹与路口连接">Scene 001 · 3D trajectories and junction links</figcaption></figure></div>
+<figure><video id="geometry" autoplay muted loop playsinline preload="metadata" poster="poses.webp" src="geometry.mp4"></video><figcaption data-zh="三维轨迹与路口连接">3D trajectories and junction links</figcaption></figure></div>
 </section>
 <div class="band"><section id="closed-loop" class="shell section">
 <p class="overline" data-zh="论文实验 · VAD-Base">Driving study &nbsp; / &nbsp; VAD-Base</p>
@@ -91,13 +91,13 @@
 <p class="copy narrow" data-zh="在论文实验的 101–150 号场景中，VAD-Base 从第 0.4 秒接管车辆。六相机、车身状态与导航驱动转向、油门和制动，CARLA 每 50 毫秒更新一次车辆物理。">In the paper’s driving study, VAD-Base took control 0.4 seconds into each of scenes 101–150. Six cameras, vehicle state and navigation informed steering, throttle and braking. CARLA updated vehicle physics every 50 ms.</p>
 <div class="testtabs" role="group" aria-label="Driving tasks"><button data-task="142" aria-pressed="true"><span data-zh="避险">Avoid</span><b>21</b></button><button data-task="124" aria-pressed="false"><span data-zh="通行">Proceed</span><b>10</b></button><button data-task="118" aria-pressed="false"><span data-zh="等待">Wait</span><b>13</b></button></div>
 <div class="trial">
-<video playsinline controls id="trial" preload="none" poster="test-142.webp" src="test-142.mp4"></video>
-<div><span class="mini" id="trialId">142</span><h3 id="trialTitle"></h3><p id="rule"></p>
+<video playsinline controls id="trial" preload="none" poster="drive-142.webp" src="drive-142.mp4"></video>
+<div><h3 id="trialTitle"></h3><p id="rule"></p>
 <div class="verdict"><span data-zh="固定交通">Fixed traffic</span><b id="resultA"></b></div><div class="verdict"><span data-zh="反应式交通">Reactive traffic</span><b id="resultB"></b></div>
 <p id="story"></p></div></div>
 <p class="note" data-zh="左侧交通沿原轨迹行驶，右侧交通可以调整车速。两次仿真独立运行，不能把结果差异完全归因于交通反应。">On the left, traffic follows the recorded paths. On the right, vehicles can adjust their speed. These are independent runs, so the outcome difference cannot be attributed to traffic behavior alone.</p>
 <div class="impactBlock">
-<div><p class="overline" data-zh="碰撞物理 · 试题 142">Collision physics &nbsp; / &nbsp; Test 142</p>
+<div><p class="overline" data-zh="碰撞物理">Collision physics</p>
 <h3 data-zh="从几何接触到碰撞回调">When did the cars touch?</h3>
 <p data-zh="CARLA 物理引擎驱动自车。反应组在 5.46 秒出现车身包围盒接触，5.65 秒自车碰撞传感器记录了法向冲量。100 个回合中有 26 个触发了碰撞传感器。">CARLA simulates the ego vehicle. In the reactive run, the vehicle boxes touched at 5.46 s. At 5.65 s, the ego collision sensor recorded a normal impulse. The sensor fired in 26 of 100 runs.</p>
 <p class="note" data-zh="他车沿重建路径行驶，反应组可改变车速。试验未模拟双方完整的碰撞动力学，传感器冲量也不代表原事故的撞击力。">Traffic follows fitted paths and can adjust speed in reactive runs. The tests do not simulate full two-body crash dynamics. A simulated impulse cannot establish the impact force in the original crash.</p>
@@ -105,7 +105,7 @@
 <div class="impactData">
 <div><span data-zh="车身几何接触">Box contact</span><b>5.46 s</b></div>
 <div><span data-zh="CARLA 碰撞传感器">CARLA collision sensor</span><b>5.65 s</b></div>
-<button id="seeImpact"><svg><use href="#play"/></svg><span data-zh="慢放第 142 题碰撞">Replay impact in slow motion</span></button>
+<button id="seeImpact"><svg><use href="#play"/></svg><span data-zh="慢放碰撞">Replay impact in slow motion</span></button>
 
 </div></div>
 <div class="runHeadline"><h3 data-zh="100 个闭环回合，17,444 次控制回读。">100 closed-loop runs. 17,444 control steps verified.</h3></div>
@@ -115,21 +115,21 @@
 <tr><th data-zh="反应式交通">Reactive</th><td>16/21</td><td>3/10</td><td>2/13</td><td>21/44</td></tr>
 </tbody></table></div>
 </section>
-</div><section class="shell section" id="s2m">
-<p class="overline" data-zh="视角生成 · Dash 到 S2M">View synthesis &nbsp; / &nbsp; Dash to S2M</p>
-<h2 data-zh="一台行车记录仪，六个视角。">One dashcam. Six views.</h2>
-<p class="copy narrow" data-zh="Wan 修复遮挡、扩展正前视野。以这一路 RGB、六路高清地图和投影 LiDAR 为条件，S2M 联合生成环视画面。">Wan restores the dashcam footage and expands the front view. S2M uses that single RGB view with six HD maps and projected LiDAR to generate surround video.</p>
-<div class="s2mBar"><div class="modes" role="group" aria-label="View synthesis stages">
+</div><section class="shell section" id="views">
+<p class="overline" data-zh="视角生成">View synthesis</p>
+<h2 data-zh="一台行车记录仪，六个视角。">From dashcam to six views.</h2>
+<p class="copy narrow" data-zh="从一段行车记录仪视频出发，先扩展前方视野，再结合高清地图和投影点云生成环视画面。">Start with a single dashcam recording. Expand the front view, then use HD maps and projected LiDAR to generate the surrounding views.</p>
+<div class="viewsBar"><div class="modes" role="group" aria-label="View synthesis stages">
 <button data-view="dash" aria-pressed="false" data-zh="原片">Dashcam</button>
-<button data-view="wan" aria-pressed="false" data-zh="Wan 广角">Wan front</button>
+<button data-view="expand" aria-pressed="false" data-zh="扩展">Expand</button>
 <button data-view="six" aria-pressed="true" data-zh="六视角">Six views</button>
-</div><span class="mini">1712837830　/　201 FRAMES</span></div>
+</div></div>
 <div class="gridFilm">
-<video id="synthesis" preload="none" loop playsinline muted controls poster="s2m-six.webp" src="s2m-six.mp4" aria-label="Dash to S2M"></video>
-<div id="lensTags" aria-hidden="true"><span data-zh="左前">Front left</span><span data-zh="正前 · Wan">Front · Wan</span><span data-zh="右前">Front right</span><span data-zh="左后">Rear left</span><span data-zh="正后">Rear</span><span data-zh="右后">Rear right</span></div>
+<video id="synthesis" preload="none" loop playsinline muted controls poster="views-six.webp" src="views-six.mp4" aria-label="From dashcam to six views"></video>
+<div id="lensTags" aria-hidden="true"><span data-zh="左前">Front left</span><span data-zh="正前">Front</span><span data-zh="右前">Front right</span><span data-zh="左后">Rear left</span><span data-zh="正后">Rear</span><span data-zh="右后">Rear right</span></div>
 </div>
-<p class="note" data-zh="切换视角可对照同一时刻。六宫格保留 Wan 正前，其余五路为 S2M 生成。部分侧后车辆会偏移、拖影或消失。这段独立演示用于观察生成效果，未用于闭环评测或轨迹测量。">Switch stages at the same instant. The grid retains the Wan front view and five S2M outputs. Vehicles can drift, blur or disappear in side and rear views. This separate visual demo is excluded from driving scores and trajectory measurements.</p>
-<div class="resources"><a href="s2m-six.mp4" download data-zh="六视角演示 ↓">Six-view demo ↓</a><a href="s2m-wan.mp4" download data-zh="Wan 广角正前 ↓">Wide front view ↓</a></div>
+<p class="note" data-zh="切换视角可对照同一时刻。六宫格展示扩展后的正前视角和另外五路生成画面。部分侧后车辆会偏移、拖影或消失。这段独立演示用于观察生成效果，未用于闭环评测或轨迹测量。">Switch stages at the same instant. The grid retains the expanded front view and five generated views. Vehicles can drift, blur or disappear in side and rear views. This separate visual demo is excluded from driving scores and trajectory measurements.</p>
+<div class="resources"><a href="views-six.mp4" download data-zh="六视角演示 ↓">Six-view demo ↓</a><a href="views-expand.mp4" download data-zh="广角正前 ↓">Wide front view ↓</a></div>
 </section>
 <section class="shell section" id="dataset">
 <div class="splitOverview">
@@ -173,18 +173,18 @@
 <button disabled><div><h3 data-zh="标注与地图包">Annotations and maps</h3><p data-zh="轨迹、相机、场景、两版 OpenDRIVE 路图和框对齐脚本">Tracks, cameras, scene files, both OpenDRIVE versions and box alignment code</p></div><span data-zh="即将开放">Coming soon</span></button>
 <button id="native" disabled><div><h3 data-zh="原版采集无损扩展包">Original native captures</h3><p data-zh="前视 RGB、光轴深度、实例图、俯视 PNG 和回放日志，按需下载">Front RGB, depth, instance images, overhead PNGs and replay logs</p></div><span data-zh="即将开放">Coming soon</span></button>
 </div>
-<div class="resources"><a href="DashRemaster-240.mp4" download data-zh="下载宣传片">Download film</a></div>
+<div class="resources"><a href="DashRemaster.mp4" download data-zh="下载宣传片">Download film</a></div>
 <div class="resources"><a href="https://zenodo.org/records/25760086">Zenodo · Preprint v1.0 ↗</a><a href="https://doi.org/10.5281/zenodo.25760086">DOI 10.5281/zenodo.25760086 ↗</a></div><details><summary data-zh="数据来源、使用范围与引用">Sources, usage and citation</summary><p><span data-zh="原片来自">Footage from</span> <a href="https://huggingface.co/datasets/JeffreyChou/MM-AU">MM-AU / CAP</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://github.com/jeffreychou777/LOTVS-MM-AU#mm-au-datasets" data-zh="作者的学术用途说明">Academic use guidance</a>.</p>
-<p data-zh="原片含真实交通事件，可能出现可识别的信息。请尊重隐私并保留署名。本项目筛选片段、复核身份、估计几何并生成 CARLA 画面。首屏宣传片包含原片、CARLA 回放及单独标注的 S2M 生成演示。">Real traffic incidents may contain identifying details. Respect privacy and retain attribution. DashRemaster selects sequences, reviews identities, estimates geometry and renders CARLA views. The film combines dashcam footage, CARLA replays and a labeled S2M demo.</p>
+<p data-zh="原片含真实交通事件，可能出现可识别的信息。请尊重隐私并保留署名。本项目筛选片段、复核身份、估计几何并生成 CARLA 画面。首屏宣传片包含原片、CARLA 回放及单独标注的多视角生成演示。">Real traffic incidents may contain identifying details. Respect privacy and retain attribution. DashRemaster selects sequences, reviews identities, estimates geometry and renders CARLA views. The film combines dashcam footage, CARLA replays and a labeled view synthesis demo.</p>
 <p>Fang et al. <em>Abductive Ego-View Accident Video Understanding for Safe Driving Perception.</em> CVPR 2024.<br>Dosovitskiy et al. <em>CARLA: An Open Urban Driving Simulator.</em> CoRL 2017.<br>DashRemaster · Development · 001–050.</p>
 </details>
 </section></div></main>
 <footer class="shell"><a class="brand" href="#overview"><img alt="" src="mark.svg">DashRemaster</a><span>MM-AU / CAP &nbsp; · &nbsp; CARLA 0.9.15</span><a href="#overview" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
 <dialog id="library"><div class="dialogHead"><h3 id="libraryTitle"></h3><button class="circle close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div class="find"><input id="search" type="search" aria-label="Search scenes"><span id="count"></span></div><div id="results"></div></dialog>
 <dialog id="seatDialog" aria-labelledby="seatTitle">
-<div class="dialogHead"><h3 id="seatTitle" data-zh="013 雨天路口 · 灵魂附身">013 Rainy junction · Switch seats</h3>
+<div class="dialogHead"><h3 id="seatTitle" data-zh="雨天路口 · 灵魂附身">Rainy junction · Switch seats</h3>
 <button class="circle close" id="closeSeat" aria-label="Close"><svg><use href="#close"/></svg></button></div>
-<video id="seatFilm" controls playsinline preload="none" src="013-Switch-Seats.mp4"></video>
+<video id="seatFilm" controls playsinline preload="none" src="switch-seats.mp4"></video>
 <div class="seatInfo"><p data-zh="驾驶位由 CARLA 根据金色休旅车的拟合轨迹渲染。镜头穿窗时放慢了场景时间。">CARLA renders the view from the gold SUV along its fitted trajectory. Time slows as the camera passes through the window.</p>
 <a href="013-SUV-POV.mp4" download data-zh="下载连续驾驶位回放 ↓">Download full SUV view ↓</a></div>
 </dialog>
