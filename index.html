@@ -4,7 +4,32 @@
 <title>DashRemaster — A Closed-Loop Benchmark for Hazard Response in Autonomous Driving</title>
 <meta name="description" content="DashRemaster spans 240 real dashcam scenes. Explore CARLA reconstructions, compare viewpoints and examine closed-loop driving tests.">
 <link rel="icon" href="mark.svg"><link rel="preload" as="image" href="poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="site.css"><script defer src="catalog.js"></script><script defer src="player.js"></script><script defer src="boxes.js"></script></head>
+<link rel="stylesheet" href="site.css"><script defer src="catalog.js"></script><script defer src="player.js"></script><script defer src="boxes.js"></script>
+<link rel="canonical" href="https://dashremaster.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DashRemaster">
+<meta property="og:url" content="https://dashremaster.github.io/">
+<meta property="og:description" content="Explore 240 real dashcam scenes reconstructed in CARLA for closed-loop driving tests.">
+<meta property="og:image" content="https://dashremaster.github.io/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+#shareOpen{color:#85c6ff;gap:5px;font:inherit}
+#shareOpen:hover{text-decoration:underline}
+#shareOpen svg{width:15px;height:15px}
+#sharePanel{width:min(400px,92vw)}
+#sharePanel h3{font-size:19px}
+#sharePanel .shareList{display:grid;gap:8px;padding:0 16px 16px}
+#sharePanel .shareList>*{display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:#ffffff0c;padding:13px 16px;font-size:15px;color:white}
+#sharePanel .shareList>[hidden]{display:none}
+#sharePanel .shareList>:is(:hover,:focus-visible){background:#85c6ff20;color:#85c6ff}
+#sharePanel input{width:100%}
+@media(max-width:440px){.paperlinks{column-gap:10px}#shareOpen span{display:none}#shareOpen{padding:4px}}
+#sharePanel #wechatCode{flex-direction:column;gap:12px;color:#bdc8d5;font-size:13px;text-align:center;line-height:1.5}
+#wechatCode img{max-width:100%;height:auto;border-radius:10px}
+</style>
+<script defer src="engagement.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="9e2a30a4-a776-4131-8c65-a93796ad64d5" data-domains="dashremaster.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="cleanStats"></script>
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true"><defs>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -36,7 +61,7 @@
 <a class="sceneCounter" href="#dataset"><span class="counterValue">240</span><span class="counterUnit" data-zh=" 个场景"> scenes</span></a>
 </div>
 <p class="lead" data-zh="用真实事故重建独立的 CARLA 场景，检验闭环驾驶决策。">Real crashes reconstructed in CARLA for closed-loop driving tests.</p>
-<div class="paperlinks"><a href="https://zenodo.org/records/25760086/files/DashRemaster.pdf" target="_blank" rel="noopener" data-zh="阅读论文 ↗">Read paper ↗</a><a href="https://doi.org/10.5281/zenodo.25760086" target="_blank" rel="noopener">DOI 10.5281/zenodo.25760086 ↗</a></div>
+<div class="paperlinks"><a href="https://zenodo.org/records/25760086/files/DashRemaster.pdf" target="_blank" rel="noopener" data-zh="阅读论文 ↗">Read paper ↗</a><a href="https://doi.org/10.5281/zenodo.25760086" target="_blank" rel="noopener">DOI 10.5281/zenodo.25760086 ↗</a><button id="shareOpen" aria-label="Share DashRemaster" aria-haspopup="dialog"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></svg><span data-zh="分享">Share</span></button></div>
 </div>
 <div id="premiere">
 <video id="movie" autoplay muted loop playsinline preload="auto" poster="poster.webp" src="DashRemaster.mp4" aria-label="DashRemaster"></video>
@@ -188,4 +213,17 @@
 <div class="seatInfo"><p data-zh="驾驶位由 CARLA 根据金色休旅车的拟合轨迹渲染。镜头穿窗时放慢了场景时间。">CARLA renders the view from the gold SUV along its fitted trajectory. Time slows as the camera passes through the window.</p>
 <a href="013-SUV-POV.mp4" download data-zh="下载连续驾驶位回放 ↓">Download full SUV view ↓</a></div>
 </dialog>
+<dialog id="sharePanel" aria-labelledby="shareHeading">
+<div class="dialogHead"><h3 id="shareHeading" data-zh="分享 DashRemaster">Share DashRemaster</h3><button class="circle close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<div class="shareList">
+<button hidden id="nativeShare"><span data-zh="系统分享 · 选择微信">Share via device · Choose WeChat</span><span>↗</span></button>
+<div hidden id="wechatHint" data-zh="点微信右上角「···」，选择「发送给朋友」或「分享到朋友圈」。">Tap ··· in WeChat, then choose Send to Chat or Share on Moments.</div>
+<button id="copyHome"><span aria-live="polite" data-zh="复制链接">Copy link</span><span aria-hidden="true">⧉</span></button>
+<input hidden readonly aria-label="DashRemaster URL" value="https://dashremaster.github.io/">
+<a href="https://twitter.com/intent/tweet?text=DashRemaster&amp;url=https%3A%2F%2Fdashremaster.github.io%2F" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdashremaster.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+<button id="wechatShare" aria-expanded="false" aria-controls="wechatCode"><span data-zh="用微信打开">Open in WeChat</span><span data-zh="二维码">QR code</span></button>
+<div id="wechatCode" hidden><img src="wechat.png" width="192" height="192" alt="DashRemaster QR"><span data-zh="微信扫一扫，或保存二维码后在微信中识别，再转发给好友或朋友圈。">Scan with WeChat or save the code and open it in WeChat to share with friends or Moments.</span></div>
+
+</div></dialog>
 </body></html>
