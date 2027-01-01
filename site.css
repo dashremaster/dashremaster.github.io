@@ -362,8 +362,9 @@ h1{font-size:clamp(46px,7.2svh,92px);line-height:1.09}
 .sceneCounter .counterUnit,.sceneCounter.ready .counterValue{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sceneCounter .slot{position:relative;display:block;overflow:hidden;width:.94em;height:1.34em;box-sizing:border-box;border-radius:.22em;background:linear-gradient(172deg,#1a3045 0%,#101d2e 49%,#0d1928 51%,#142536 100%);box-shadow:inset 0 0 0 1px #95ccff47,inset 0 1px 0 #e2f4ff21,0 .12em .28em #0005;transition:box-shadow .22s}
 .sceneCounter:hover .slot,.sceneCounter:focus-visible .slot{box-shadow:inset 0 0 0 1px #95ccffaf,0 0 .45em #3599ff32}
-.sceneCounter .reel{display:block;white-space:pre;text-align:center;line-height:1.34em;font-style:normal;transform:translateY(calc(-1.34em * var(--travel)));animation:rollScenes var(--run) cubic-bezier(.13,.66,.23,1) .18s both}
-@keyframes rollScenes{from{transform:translateY(0)}}
+/* Anchor the last digit so rounding each line cannot accumulate on mobile. */
+.sceneCounter .reel{position:absolute;inset:auto 0 0;white-space:pre;text-align:center;line-height:1.34em;font-style:normal;animation:rollScenes var(--run) cubic-bezier(.13,.66,.23,1) .18s backwards}
+@keyframes rollScenes{from{transform:translateY(calc(100% - 1.34em))}to{transform:translateY(0)}}
 #overview .heroFoot{justify-content:center}
 @media(max-width:760px){.projectName{font-size:min(10vw,52px);gap:.24em}.sceneCounter{font-size:.5em}}
 @media(max-width:760px) and (orientation:landscape){.projectName{font-size:min(9vw,40px)}}
